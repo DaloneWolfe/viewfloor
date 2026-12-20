@@ -34,6 +34,7 @@ jobs:
         run: npm run refresh
 
       - name: Commit and push if changed
+        id: commit
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No campaign data changes."
@@ -44,3 +45,14 @@ jobs:
           git add data/
           git commit -m "chore: daily Content Rewards campaign refresh"
           git push origin HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger Render deploy
+        if: steps.commit.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            curl -fsS -X POST "$RENDER_DEPLOY_HOOK_URL" > /dev/null
+            echo "Triggered Render deploy."
+          fi

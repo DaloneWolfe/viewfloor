@@ -1,0 +1,29 @@
+{
+  "name": "viewfloor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Find Content Rewards clipping campaigns by the minimum views required to get paid.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "normalize": "node scripts/normalize-snapshot.mjs",
+    "refresh": "node scripts/refresh-campaigns.mjs",
+    "test": "node --test scripts/*.test.mjs && node --experimental-strip-types --test scripts/*.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3"
+  }
+}
